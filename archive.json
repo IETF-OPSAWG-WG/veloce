@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-05T05:15:56.492606+00:00",
+  "timestamp": "2026-11-24T08:31:51.906431+00:00",
   "repo": "IETF-OPSAWG-WG/veloce",
   "labels": [
     {
@@ -1268,6 +1268,22 @@
       "body": "If the YANG module is removed from the RFC text, I am not sure the errata can track changes to text which is not in the RFC but in a repository referenced by the RFC\r\n\r\n_Originally posted by @italobusi in https://github.com/IETF-OPSAWG-WG/veloce/pull/76#discussion_r4142320540_\r\n            ",
       "createdAt": "2026-10-29T12:48:09Z",
       "updatedAt": "2026-10-29T12:48:09Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 87,
+      "id": "I_kwDORMlxH88AAAABhsbnZw",
+      "title": "What is End to End workflow?",
+      "url": "https://github.com/IETF-OPSAWG-WG/veloce/issues/87",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Come from IETF 127 opsawg session discussion",
+      "createdAt": "2026-11-23T09:22:52Z",
+      "updatedAt": "2026-11-23T09:22:52Z",
       "closedAt": null,
       "comments": []
     }
