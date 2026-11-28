@@ -251,7 +251,7 @@ Much like other experimental documents, this document tries to
 answer the following four questions as they relate to
 experimental documents.
 
-At a high-level the plan is to include YANG module files (and related SID files) by reference rather than by value.
+At a high-level the plan is to include YANG module files (and related SID files) referenced externally rather than included in their entirety.
 This requires that files be referenced through a layer of indirection.
 To do this an IANA registry is created to maintain and control this indirection, as explained in {{filereferences}}.
 
@@ -354,16 +354,20 @@ publication while pursuing completeness.
 
 ## Operation and Use of the File Indirection Registry
 
-In place of including a YANG module or SID file into an Internet-Draft or RFC by value (via CDATA in the XML, for instance), an indirection is added that indirects through the IANA maintained table.
+In place of including a YANG module or SID file into an Internet-Draft or RFC entirely
+(via CDATA in the XML, for instance), an indirection is added that indirects through
+the IANA maintained table.
 
 YANG Tree diagrams are not managed through this indirection. They remain
-included by value directly in the document, marked non-normative, since
+included in their entirety directly in the document, marked non-normative, since
 they are quite instructive and give a compact, useful overview of the
 structure of a module at the time the RFC was published. They are expected to be regenerated to match
 whichever module revision the document currently describes.
 
 The Lifecycle of the references is detailed below.
-In order to provide the best introduction to the life cycle, the process will be started from the state of a published RFC with a published module, and then follow the update process through a life cycle of updates.  Following that, the process for a new module is explained.
+In order to provide the best introduction to the life cycle, the process will be started from the
+state of a published RFC with a published module, and then follow the update process through a life
+cycle of updates. Following that, the process for a new module is explained.
 
 ### Revision of a Module
 
@@ -378,7 +382,7 @@ IANA will be contacted, and the following template is filled out by the proposer
 ~~~
    File Tag:              <same filetag as the entry being updated,
                             or a new tag for a net-new module>
-   File Type:             <YANG | SID | Tree>
+   File Type:             <YANG | SID >
    Proposed File Version: <the new fileversion value being requested>
    Related Document:      <RFC number, or a revision-specific URL
                             for a non-RFC document>
@@ -392,11 +396,6 @@ IANA will be contacted, and the following template is filled out by the proposer
 
 The filetag and filetype will be the same as in the module that is being updated.
 
-For a module with YANG Semantic Version X.Y.Z, a new PROPOSED entry X.Y.VV will
-be proposed, with identical X and Y, and VV >= Z+1.  Note that many
-revisions might require a higher X or Y when published, but that decision
-is deferred to the WG consensus process described below.
-
 The entrytype is set to PROPOSED.
 The URL is the new stable reference from above.
 The controllingcontact is set by IANA to the proposer.
@@ -405,11 +404,11 @@ The sha256hash SHOULD be included by the proposer, but IANA is expected to retri
 ### Official Revision of the module
 
 When a YANG module is related to an RFC, then updates to it are controlled by a WG Consensus Call.
-The rational for the changes to the YANG module are to be described in a regular internet-draft
+The rationale for the changes to the YANG module are to be described in a regular internet-draft
 (e.g., RFCbis or RFC update), and the WG SHOULD adopt that internet-draft like any other I-D.
 
 The I-D SHOULD reference the YANG module and SID file using the proposed syntax below, as a
-normative reference. The tree diagram continues to be included by value, as described above,
+normative reference. The tree diagram continues to be included in their entirety, as described above,
 and is not referenced through this syntax.
 
 The WG process continues as for any I-D: reviews, WGLC, AD evaluation.
@@ -420,9 +419,6 @@ When it reaches the IESG, the I-D serves as the request to update the module ent
 in the same way that a Proposed Standard may be advanced to Internet Standard without
 publishing a new RFC.  (See, for example: {{?I-D.palet-v6ops-nat64-std}} )
 
-### Initiating new work
-
-TBD
 
 ## Referencing Files
 
@@ -439,7 +435,7 @@ or for a work-in-progress:
 
     yangfile/I-D.anima-voucher/sid/1.2.1
 
-Informative references to this document and to the IANA Registry be SHOULD included for readers new to this process.
+Informative references to this document and to the IANA Registry SHOULD be included for readers new to this process.
 
 
 # Security Considerations
@@ -483,7 +479,7 @@ It shall include the following columns:
 |---|---|
 | filetag | Unique slug allocated per YANG module file. Usually related to the YANG module name, but not exclusively -- the use of an Internet-Draft file name is also appropriate. |
 | fileversion | A Semantic Version string X.Y.Z (e.g. "1.4.2"). |
-| filetype | One of "YANG" or "SID" or "TREE". |
+| filetype | One of "YANG" or "SID". |
 | url | An HTTP, HTTPS, or git URL that uniquely identifies the file. MUST return the raw file, with no HTML or other markup around it. |
 | sha256hash | A SHA2-256 hash of the file's contents. |
 | entrytype | `PERMANENT` once approved by the appropriate change controller; `PROPOSED` otherwise. The date an entry became `PROPOSED` is retained, to determine when it should be sunset. |
@@ -493,7 +489,7 @@ It shall include the following columns:
 
 ### File Indirection Registry Update Policy
 
-Entries with entrytype PERMANENT may be made only by IESG Approval {{?RFC8126, Section 4.10}} when then relateddocument is an IETF Stream document.  For ISE stream documents, then it is the ISE editor.
+Entries with entrytype PERMANENT may be made only by IESG Approval {{?RFC8126, Section 4.10}} when the relateddocument is an IETF Stream document.  For ISE stream documents, then it is the ISE editor.
 For all other PERMANENT submissions it would be up to the controllingcontact,
 in consultation with Designated Experts.
 
@@ -510,7 +506,7 @@ Like Early Allocations, they come with a limited time, in this case 3 years.
 Unlike actual Early Allocations, they do not require AD approval.
 
 Once made, PROPOSED entries may update the URL (and sha256hash) of the entries without further approval.   Each such update resets the 3yr timer.
-Once a PROPOSED entry of one filetype has been approved, entries with additional filetypes are also implicitely approved.
+Once a PROPOSED entry of one filetype has been approved, entries with additional filetypes are also implicitly approved.
 When a WG adopts a proposed entry, then the file name of the internet-draft will change, and it is appropriate to update the entry's filetag: no history is needed in this case, as these are works-in-progress.
 
 
