@@ -5,12 +5,12 @@
 Operations and Management Area Working Group             M. Jethanandani
 Internet-Draft                                                    Arrcus
 Intended status: Experimental                                      Q. Wu
-Expires: 7 May 2027                                               Huawei
+Expires: 1 June 2027                                              Huawei
                                                            M. Richardson
                                                 Sandelman Software Works
                                                                 D. Dhody
                                                                   Huawei
-                                                         3 November 2026
+                                                        28 November 2026
 
 
            YANG deVELopment PrOCEss and maintenance (VELOCE)
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 May 2027.
+   This Internet-Draft will expire on 1 June 2027.
 
 Copyright Notice
 
@@ -93,7 +93,6 @@ Table of Contents
        4.1.1.  Revision of a Module
        4.1.2.  Registration the new proposed module
        4.1.3.  Official Revision of the module
-       4.1.4.  Initiating new work
      4.2.  Referencing Files
    5.  Security Considerations
    6.  IANA Considerations
@@ -280,10 +279,10 @@ Table of Contents
    documents.
 
    At a high-level the plan is to include YANG module files (and related
-   SID files) by reference rather than by value.  This requires that
-   files be referenced through a layer of indirection.  To do this an
-   IANA registry is created to maintain and control this indirection, as
-   explained in Section 6.1.
+   SID files) referenced externally rather than included in their
+   entirety.  This requires that files be referenced through a layer of
+   indirection.  To do this an IANA registry is created to maintain and
+   control this indirection, as explained in Section 6.1.
 
 3.1.  What is the goal
 
@@ -379,13 +378,13 @@ Table of Contents
 4.1.  Operation and Use of the File Indirection Registry
 
    In place of including a YANG module or SID file into an Internet-
-   Draft or RFC by value (via CDATA in the XML, for instance), an
+   Draft or RFC entirely (via CDATA in the XML, for instance), an
    indirection is added that indirects through the IANA maintained
    table.
 
    YANG Tree diagrams are not managed through this indirection.  They
-   remain included by value directly in the document, marked non-
-   normative, since they are quite instructive and give a compact,
+   remain included in their entirety directly in the document, marked
+   non-normative, since they are quite instructive and give a compact,
    useful overview of the structure of a module at the time the RFC was
    published.  They are expected to be regenerated to match whichever
    module revision the document currently describes.
@@ -412,7 +411,7 @@ Table of Contents
 
       File Tag:              <same filetag as the entry being updated,
                                or a new tag for a net-new module>
-      File Type:             <YANG | SID | Tree>
+      File Type:             <YANG | SID >
       Proposed File Version: <the new fileversion value being requested>
       Related Document:      <RFC number, or a revision-specific URL
                                for a non-RFC document>
@@ -426,12 +425,6 @@ Table of Contents
    The filetag and filetype will be the same as in the module that is
    being updated.
 
-   For a module with YANG Semantic Version X.Y.Z, a new PROPOSED entry
-   X.Y.VV will be proposed, with identical X and Y, and VV >= Z+1.  Note
-   that many revisions might require a higher X or Y when published, but
-   that decision is deferred to the WG consensus process described
-   below.
-
    The entrytype is set to PROPOSED.  The URL is the new stable
    reference from above.  The controllingcontact is set by IANA to the
    proposer.  The sha256hash SHOULD be included by the proposer, but
@@ -440,15 +433,15 @@ Table of Contents
 4.1.3.  Official Revision of the module
 
    When a YANG module is related to an RFC, then updates to it are
-   controlled by a WG Consensus Call.  The rational for the changes to
+   controlled by a WG Consensus Call.  The rationale for the changes to
    the YANG module are to be described in a regular internet-draft
    (e.g., RFCbis or RFC update), and the WG SHOULD adopt that internet-
    draft like any other I-D.
 
    The I-D SHOULD reference the YANG module and SID file using the
    proposed syntax below, as a normative reference.  The tree diagram
-   continues to be included by value, as described above, and is not
-   referenced through this syntax.
+   continues to be included in their entirety, as described above, and
+   is not referenced through this syntax.
 
    The WG process continues as for any I-D: reviews, WGLC, AD
    evaluation.  Reviewers need to understand that they are reviewing the
@@ -458,10 +451,6 @@ Table of Contents
    module entry, in the same way that a Proposed Standard may be
    advanced to Internet Standard without publishing a new RFC.  (See,
    for example: [I-D.palet-v6ops-nat64-std] )
-
-4.1.4.  Initiating new work
-
-   TBD
 
 4.2.  Referencing Files
 
@@ -478,8 +467,8 @@ Table of Contents
 
    yangfile/I-D.anima-voucher/sid/1.2.1
 
-   Informative references to this document and to the IANA Registry be
-   SHOULD included for readers new to this process.
+   Informative references to this document and to the IANA Registry
+   SHOULD be included for readers new to this process.
 
 5.  Security Considerations
 
@@ -533,7 +522,7 @@ Table of Contents
     | fileversion        | A Semantic Version string X.Y.Z (e.g.     |
     |                    | "1.4.2").                                 |
     +--------------------+-------------------------------------------+
-    | filetype           | One of "YANG" or "SID" or "TREE".         |
+    | filetype           | One of "YANG" or "SID".                   |
     +--------------------+-------------------------------------------+
     | url                | An HTTP, HTTPS, or git URL that uniquely  |
     |                    | identifies the file.  MUST return the raw |
@@ -569,7 +558,7 @@ Table of Contents
 6.1.1.  File Indirection Registry Update Policy
 
    Entries with entrytype PERMANENT may be made only by IESG Approval
-   [RFC8126], Section 4.10 when then relateddocument is an IETF Stream
+   [RFC8126], Section 4.10 when the relateddocument is an IETF Stream
    document.  For ISE stream documents, then it is the ISE editor.  For
    all other PERMANENT submissions it would be up to the
    controllingcontact, in consultation with Designated Experts.
@@ -591,11 +580,11 @@ Table of Contents
    Once made, PROPOSED entries may update the URL (and sha256hash) of
    the entries without further approval.  Each such update resets the
    3yr timer.  Once a PROPOSED entry of one filetype has been approved,
-   entries with additional filetypes are also implicitely approved.
-   When a WG adopts a proposed entry, then the file name of the
-   internet-draft will change, and it is appropriate to update the
-   entry's filetag: no history is needed in this case, as these are
-   works-in-progress.
+   entries with additional filetypes are also implicitly approved.  When
+   a WG adopts a proposed entry, then the file name of the internet-
+   draft will change, and it is appropriate to update the entry's
+   filetag: no history is needed in this case, as these are works-in-
+   progress.
 
 7.  References
 
