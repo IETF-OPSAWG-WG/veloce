@@ -55,8 +55,12 @@ contributor:
 normative:
 
 informative:
-
-...
+  FundamentalTheoremOfComputerScience:
+    title: "Fundamental theorem of software engineering"
+    target: "https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering"
+    author:
+      org: "Wikpedia"
+    date: 2026-11-28
 
 --- abstract
 
@@ -252,7 +256,7 @@ answer the following four questions as they relate to
 experimental documents.
 
 At a high-level the plan is to include YANG module files (and related SID files) referenced externally rather than included in their entirety.
-This requires that files be referenced through a layer of indirection.
+Following the {{FundamentalTheoremOfComputerScience}},  this problem can be solved by adding a layer of indirection.
 To do this an IANA registry is created to maintain and control this indirection, as explained in {{filereferences}}.
 
 ## What is the goal {#sec-goal}
