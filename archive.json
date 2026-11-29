@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-24T08:31:51.906431+00:00",
+  "timestamp": "2026-11-29T05:44:30.072809+00:00",
   "repo": "IETF-OPSAWG-WG/veloce",
   "labels": [
     {
@@ -3027,13 +3027,13 @@
       "labels": [],
       "body": "this chunk of text, including some IANA Consideration is a suggestion of how to use existing IANA, WG and IESG process to manage (and approve) updates to YANG modules (and related SID files)\r\n",
       "createdAt": "2026-06-15T19:02:56Z",
-      "updatedAt": "2026-11-03T14:07:32Z",
+      "updatedAt": "2026-11-28T23:17:36Z",
       "baseRepository": "IETF-OPSAWG-WG/veloce",
       "baseRefName": "main",
       "baseRefOid": "86da8211141b16b2f9e5c0c9990a24d241034bf4",
       "headRepository": "IETF-OPSAWG-WG/veloce",
       "headRefName": "iana-registry-for-indirection",
-      "headRefOid": "f0ee5432041dae140cd290ad42eb8fc7e1fcc258",
+      "headRefOid": "a6c309bda99eacbebf3c6e91a164476b86b91789",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -3391,6 +3391,62 @@
               "body": "See https://github.com/IETF-OPSAWG-WG/veloce/pull/79",
               "createdAt": "2026-11-03T14:07:31Z",
               "updatedAt": "2026-11-03T14:07:32Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORMlxH88AAAABTvNu5g",
+          "commit": {
+            "abbreviatedOid": "4255b6b"
+          },
+          "author": "mcr",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-10-22T19:12:17Z",
+          "updatedAt": "2026-11-28T23:06:23Z",
+          "comments": [
+            {
+              "originalPosition": 26,
+              "body": "Uh, that does not include it by reference.  Yes, in the markdown, it's a new file.\nIn the resulting RFC, the text from that file is included by value.\n\n",
+              "createdAt": "2026-10-22T19:12:17Z",
+              "updatedAt": "2026-11-28T23:06:23Z"
+            },
+            {
+              "originalPosition": 33,
+              "body": "Well, I have upcased MODULE, because it's UPPER CASE ,  _YANG_ _MODULE_",
+              "createdAt": "2026-10-22T19:13:03Z",
+              "updatedAt": "2026-11-28T23:06:23Z"
+            },
+            {
+              "originalPosition": 39,
+              "body": "Could be.  I suggest we merge this text, and perhaps the other part should refer here.\n",
+              "createdAt": "2026-10-22T19:13:57Z",
+              "updatedAt": "2026-11-28T23:06:23Z"
+            },
+            {
+              "originalPosition": 31,
+              "body": "```suggestion\nstructure of a module at the time the RFC was published. \nThey are expected to be have been generated to match\n```",
+              "createdAt": "2026-11-28T22:47:49Z",
+              "updatedAt": "2026-11-28T23:06:23Z"
+            },
+            {
+              "originalPosition": 39,
+              "body": "Also, in order to properly review this process, it will be best to understand it in one place.",
+              "createdAt": "2026-11-28T22:49:35Z",
+              "updatedAt": "2026-11-28T23:06:23Z"
+            },
+            {
+              "originalPosition": 133,
+              "body": "Not loving that name.   No strong objection though.\n It doesn't tell anyone that it contains the pointers to the latest modules.\nI'm sure sure it needs to have the word \"File\" in it at all.  ",
+              "createdAt": "2026-11-28T23:02:50Z",
+              "updatedAt": "2026-11-28T23:06:23Z"
+            },
+            {
+              "originalPosition": 51,
+              "body": "```suggestion\n   entrytype:        PROPOSED\n   File Tag:              <same filetag as the entry being updated,\n                            or a new tag for a net-new module>\n```",
+              "createdAt": "2026-11-28T23:04:09Z",
+              "updatedAt": "2026-11-28T23:06:23Z"
             }
           ]
         }
