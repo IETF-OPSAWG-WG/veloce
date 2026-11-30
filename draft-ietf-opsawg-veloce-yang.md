@@ -384,6 +384,7 @@ The files are edited as desired and then an annotated (possibly signed) git tag 
 IANA will be contacted, and the following template is filled out by the proposer to add a new entry:
 
 ~~~
+   entrytype:        PROPOSED
    File Tag:              <same filetag as the entry being updated,
                             or a new tag for a net-new module>
    File Type:             <YANG | SID >
