@@ -5,12 +5,12 @@
 Operations and Management Area Working Group             M. Jethanandani
 Internet-Draft                                                    Arrcus
 Intended status: Experimental                                      Q. Wu
-Expires: 1 June 2027                                              Huawei
+Expires: 3 June 2027                                              Huawei
                                                            M. Richardson
                                                 Sandelman Software Works
                                                                 D. Dhody
                                                                   Huawei
-                                                        28 November 2026
+                                                        30 November 2026
 
 
            YANG deVELopment PrOCEss and maintenance (VELOCE)
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 1 June 2027.
+   This Internet-Draft will expire on 3 June 2027.
 
 Copyright Notice
 
@@ -410,6 +410,7 @@ Table of Contents
    IANA will be contacted, and the following template is filled out by
    the proposer to add a new entry:
 
+      entrytype:        PROPOSED
       File Tag:              <same filetag as the entry being updated,
                                or a new tag for a net-new module>
       File Type:             <YANG | SID >
