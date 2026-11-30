@@ -404,8 +404,8 @@ publication while pursuing completeness.
 ## Operation and Use of the File Indirection Registry
 
 In place of including a YANG module or SID file into an Internet-Draft or RFC entirely
-(via CDATA in the XML, for instance), an indirection is added that indirects through
-the IANA maintained table.
+(via CDATA INSERT_TEXT_FROM_FILE in the XML or Include-fold in the Markdown, for instance),
+an indirection is added that indirects through the IANA maintained table {{refer-reg}}.
 
 YANG Tree diagrams are not managed through this indirection. They remain
 included in their entirety directly in the document, marked non-normative, since
@@ -429,7 +429,7 @@ The files are edited as desired and then an annotated (possibly signed) git tag 
 IANA will be contacted, and the following template is filled out by the proposer to add a new entry:
 
 ~~~
-   entrytype:        PROPOSED
+   entrytype:             PROPOSED
    File Tag:              <same filetag as the entry being updated,
                             or a new tag for a net-new module>
    File Type:             <YANG | SID >
@@ -535,7 +535,7 @@ It shall include the following columns:
 | entrytype | `PERMANENT` once approved by the appropriate change controller; `PROPOSED` otherwise. The date an entry became `PROPOSED` is retained, to determine when it should be sunset. |
 | relateddocument | The document this module is attached to. RFCs list just the RFC number; all other documents specify a full, revision-specific URL, whose page should indicate document status and currency. |
 | controllingcontact | The entity with the right to update the entry: the IESG (standards-track, BCP, or Informational RFC); WG chairs (Internet-Draft being processed by a WG); the original submitters, with the ISE also able to update (Independent Stream RFC); or the original requester (individual I-D submission or vendor-proprietary module). |
-{: title="YANG File/Module References Registry Fields"}
+{: #refer-reg title="YANG File/Module References Registry Fields"}
 
 ### File Indirection Registry Update Policy
 
