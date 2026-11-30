@@ -1606,8 +1606,8 @@ publication while pursuing completeness.<a href="#section-4-2" class="pilcrow">�
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-operation-and-use-of-the-fi" class="section-name selfRef">Operation and Use of the File Indirection Registry</a>
         </h3>
 <p id="section-4.1-1">In place of including a YANG module or SID file into an Internet-Draft or RFC entirely
-(via CDATA in the XML, for instance), an indirection is added that indirects through
-the IANA maintained table.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+(via CDATA INSERT_TEXT_FROM_FILE in the XML or Include-fold in the Markdown, for instance),
+an indirection is added that indirects through the IANA maintained table <a href="#refer-reg" class="auto internal xref">Table 1</a>.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <p id="section-4.1-2">YANG Tree diagrams are not managed through this indirection. They remain
 included in their entirety directly in the document, marked non-normative, since
 they are quite instructive and give a compact, useful overview of the
@@ -1635,7 +1635,7 @@ The files are edited as desired and then an annotated (possibly signed) git tag 
 <p id="section-4.1.2-1">IANA will be contacted, and the following template is filled out by the proposer to add a new entry:<a href="#section-4.1.2-1" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-4.1.2-2">
 <pre>
-   entrytype:        PROPOSED
+   entrytype:             PROPOSED
    File Tag:              &lt;same filetag as the entry being updated,
                             or a new tag for a net-new module&gt;
    File Type:             &lt;YANG | SID &gt;
@@ -1748,7 +1748,8 @@ YANG Semantic Versioning terminology established by
 for the fileversion field rather than YANG's YYYY-MM-DD revision-date
 format.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
 <p id="section-6.1-5">It shall include the following columns:<a href="#section-6.1-5" class="pilcrow">¶</a></p>
-<span id="name-yang-file-module-references"></span><table class="center" id="table-1">
+<span id="name-yang-file-module-references"></span><div id="refer-reg">
+<table class="center" id="table-1">
           <caption>
 <a href="#table-1" class="selfRef">Table 1</a>:
 <a href="#name-yang-file-module-references" class="selfRef">YANG File/Module References Registry Fields</a>
@@ -1795,6 +1796,7 @@ format.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
             </tr>
           </tbody>
         </table>
+</div>
 <div id="file-indirection-registry-update-policy">
 <section id="section-6.1.1">
           <h4 id="name-file-indirection-registry-u">

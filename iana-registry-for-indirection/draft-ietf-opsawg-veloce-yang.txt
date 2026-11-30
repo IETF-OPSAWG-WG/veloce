@@ -424,9 +424,9 @@ Table of Contents
 4.1.  Operation and Use of the File Indirection Registry
 
    In place of including a YANG module or SID file into an Internet-
-   Draft or RFC entirely (via CDATA in the XML, for instance), an
-   indirection is added that indirects through the IANA maintained
-   table.
+   Draft or RFC entirely (via CDATA INSERT_TEXT_FROM_FILE in the XML or
+   Include-fold in the Markdown, for instance), an indirection is added
+   that indirects through the IANA maintained table Table 1.
 
    YANG Tree diagrams are not managed through this indirection.  They
    remain included in their entirety directly in the document, marked
@@ -455,7 +455,7 @@ Table of Contents
    IANA will be contacted, and the following template is filled out by
    the proposer to add a new entry:
 
-      entrytype:        PROPOSED
+      entrytype:             PROPOSED
       File Tag:              <same filetag as the entry being updated,
                                or a new tag for a net-new module>
       File Type:             <YANG | SID >
