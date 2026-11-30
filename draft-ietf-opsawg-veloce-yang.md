@@ -252,7 +252,7 @@ decide to update an adopted YANG module in the IETF
 repository and only update the RFC to change the reference
 to the YANG module.
 
-# Revising existing YANG modules
+# Revising existing YANG modules in the Historic RFC
 
 YANG modules whose full text appears in already published RFCs will not have any of the indirection text in the RFC.
 When revisions to those modules are desired (and no new RFC is waranted), then there will need
