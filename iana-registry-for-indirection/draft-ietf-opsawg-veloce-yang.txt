@@ -81,6 +81,8 @@ Table of Contents
    1.  Introduction
      1.1.  Conventions and Definitions
    2.  VELOCE Procedure
+     2.1.  New YANG Module Draft Development
+     2.2.  The Existing YANG Module Update/Maintenance
    3.  Experimental Plan
      3.1.  What is the goal
      3.2.  How will the experiment be conducted
@@ -155,6 +157,8 @@ Table of Contents
    The following practices should provide the necessary guidance on how
    a WG develops a new YANG module or updates an existing YANG module:
 
+2.1.  New YANG Module Draft Development
+
    It is RECOMMENDED that IETF-controlled repositories be used.  See
    Section 1.3 of Working Group GitHub Usage Guidance [RFC8874].
    Integration using third-party hosted repositories MAY be used for
@@ -168,21 +172,17 @@ Table of Contents
    discretion of the chairs.  However, once the document is adopted as a
    WG item, the repository SHOULD reside under the auspecies of IETF-
    controlled repository and managed by the WG.  The name of the
-   repository SHOULD reflect the name of the draft.  When updating an
-   existing module, it is RECOMMENDED to use the same WG repository of
-   the initial version of YANG module for the updated module
-   maintenance, so previous history is preserved as much as possible.
-   If no existing repository exists, then a new one MUST be created,
-   initialized with the last published YANG module.  In addition, the
-   chairs MAY make sure that an appropriate CI/CD YANG validation is in
-   place.  It is RECOMMENDED that a real time collaborative working
-   environment be provided in the repository to enable online validation
-   of YANG modules (e.g., via yanglint) using the YANG template with the
-   CI/CD pipeline (e.g., https://github.com/IETF-OPS-AD/I-D-with-yang-
-   template), and to ensure a consistent development environment across
-   all contributors.  In addition, a containerized build environment for
-   local validation of YANG modules MAY also be provided in the
-   repository as a backup.
+   repository SHOULD reflect the name of the draft.
+
+   In addition, the chairs MAY make sure that an appropriate CI/CD YANG
+   validation is in place.  It is RECOMMENDED that a real time
+   collaborative working environment be provided in the repository to
+   enable online validation of YANG modules (e.g., via yanglint) using
+   the YANG template with the CI/CD pipeline (e.g., https://github.com/
+   IETF-OPS-AD/I-D-with-yang-template), and to ensure a consistent
+   development environment across all contributors.  In addition, a
+   containerized build environment for local validation of YANG modules
+   MAY also be provided in the repository as a backup.
 
    The procedure for managing WG documents (e.g., assign editors)
    applies for managing YANG modules (Section 6.1 of IETF Working Group
@@ -257,18 +257,65 @@ Table of Contents
    Drafts is discouraged, as it is not compatible with current YANG
    Doctor tooling.
 
-   When updating an existing, published module, IETF errata reports can
-   be used to keep track of changes for both the YANG module and its
-   corresponding RFC text.  In the case the errata pertains to the YANG
-   module, once the Area Director (AD) verifies the errata using the
-   existing IETF process, a Pull Request (PR) is opened to merge the
-   changes into the WG repository.
+   A release tagging mechanism should be defined to track the
+   intermediate versions referenced by WG I-Ds and by the RFC, once
+   published.  This can come in the form of a 'git tag' or by having a
+   branch that corresponds to the version of the draft.
+
+2.2.  The Existing YANG Module Update/Maintenance
+
+   When updating an existing module, it is RECOMMENDED to use the same
+   WG repository of the initial version of YANG module for the updated
+   module maintenance, so previous history is preserved as much as
+   possible.  If no existing repository exists, then a new one MUST be
+   created, initialized with the last published YANG module.  If there
+   is an existing repository but the responsible WG was concluded, then
+   such repository MUST be moved to the new responsible working group's
+   GitHub, initialized with the last published YANG module and
+   associated git history.  In the latter case, a new repository should
+   be created under the new WG, a new remote should be added to a
+   checkout of the existing repository, and then pushed to the new
+   repository.  Then, the existing/old repository should be archived
+   with a message added to the README pointing to the new repository.
+
+   When updating an existing, published module with bug fix changes,
+   IETF errata reports can be used to keep track of changes to the YANG
+   module.  In the case the errata only pertains to the YANG module,
+   once the Area Director (AD) verifies the errata using the existing
+   IETF process, a Pull Request (PR) is opened to merge the changes into
+   the WG repository.  In the case the errata only pertains to RFC text
+   associated with YANG module, when an RFC Errata is verified, the
+   datatracker allow building a version of the RFC with the applied
+   errata, which is independent from VELOCE process.  In the case the
+   errata pertains to both RFC text and YANG module, when an RFC Errata
+   is verified, the YANG module change needs to be submitted as a PR and
+   verified by the Area Director and incorporated into WG repository
+   while the RFC Narrative text also needs to be verified by Area
+   Director and building a version of the RFC with the applied errata.
 
    A bis version of the initial RFC MAY be considered if a major change
-   needs to be added in the document.  Such a decision is left to the
-   WG.  WG may decide to update an adopted YANG module in the IETF
-   repository and only update the RFC to change the reference to the
-   YANG module.
+   needs to be added (e.g., add a new function ) in the document.  Such
+   a decision is left to the WG.
+
+   In the case of narrative text update only, an updating RFC MUST be
+   published following normal Working Group Last Call (WG LC), IETF Last
+   Call (IETF LC), and IESG review.  There is no change to this process
+   under VELOCE.
+
+   In the case of YANG module update only, the WG may decide to update a
+   published YANG module in the IETF WG repository and only update the
+   IANA to change the reference to the YANG module , i.e., the link MUST
+   point to a specific tagged version of the YANG module.  In such case,
+   YANG module update should be submited as a PR and incorporated into
+   WG repository with AD's approval.  The IANA should be updated with
+   corresponding version of the YANG module without republishing a new
+   RFC.
+
+   In the case of combined narrative and YANG module updates, YANG
+   module needs to be updated in the WG repository with a PR approved by
+   AD and make sure the updating RFC references the updated YANG module.
+   an updating RFC MUST be published following normal Working Group Last
+   Call (WG LC), IETF Last Call (IETF LC), and IESG review.
 
 3.  Experimental Plan
 
