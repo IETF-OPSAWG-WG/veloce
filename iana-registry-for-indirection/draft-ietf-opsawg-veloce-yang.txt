@@ -2,12 +2,10 @@
 
 
 
-Operations and Management Area Working Group             M. Jethanandani
-Internet-Draft                                                    Arrcus
-Intended status: Experimental                                      Q. Wu
-Expires: 3 June 2027                                              Huawei
-                                                           M. Richardson
-                                                Sandelman Software Works
+Operations and Management Area Working Group                       Q. Wu
+Internet-Draft                                                    Huawei
+Intended status: Experimental                              M. Richardson
+Expires: 3 June 2027                            Sandelman Software Works
                                                                 D. Dhody
                                                                   Huawei
                                                         30 November 2026
@@ -679,17 +677,22 @@ Acknowledgments
 
 Contributors
 
+   Mahesh Jethanandani
+   Arrcus
+   Email: mjethanandani@gmail.com
+
+
    Italo Busi
    Huawei
    Email: Italo.Busi@huawei.com
 
 
+   Reshad Rahman
+   Equinix
+   Email: reshad@yahoo.com
+
+
 Authors' Addresses
-
-   Mahesh Jethanandani
-   Arrcus
-   Email: mjethanandani@gmail.com
-
 
    Qin Wu
    Huawei
