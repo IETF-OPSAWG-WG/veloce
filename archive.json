@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T05:44:30.072809+00:00",
+  "timestamp": "2026-12-01T14:25:31.842281+00:00",
   "repo": "IETF-OPSAWG-WG/veloce",
   "labels": [
     {
@@ -1251,9 +1251,17 @@
       "labels": [],
       "body": "My comment was against the idea to create branches in the repository which corresponds to the different versions of the draft: use of commit-id or git-tag is preferable IMHO\n\nSince we are using semver for versioning the YANG module itselft, a git-tag which reflects the semver version of the YANG module seems easier to manage than commit-id\n\nOne doubt: are we planning to separate the YANG module from the I-D also for new YANG modules?\n\nNote also that we can have draft/pre-releases also for the YANG module updates and not only for the new YANG modules to track work-in-progress before the module is ready to be approved and officially released\n\nIf the same repository is going to be used for the first development and for future updates, having different tagging strategies (draft versions for the new YANG module and semver tag for YANG module updates) look a bit confusing to me\n\nMoreover, we can have some updates of the Internet-Draft which impacts only the narrative text and not the YANG module(s): in this case, I do not think we need to tag any new release in github and just keep the pointer in the I-D unchanged.",
       "createdAt": "2026-10-29T12:41:52Z",
-      "updatedAt": "2026-10-29T12:41:52Z",
+      "updatedAt": "2026-11-30T07:46:08Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "billwuqin",
+          "authorAssociation": "COLLABORATOR",
+          "body": "1. If we have multiple revisions of the draft, each revision change should be merged into the same branch, which is the main branch. \n2. Each revision change is corresponding to one temporary branch which will be deleted after it gets merged into the main branch. \n3. Each temporary branch can be corresponding to draft version, e.g., draft-ietf-opsawg-veloce-yang-01,draft-ietf-opsawg-veloce-yang-11, etc.",
+          "createdAt": "2026-11-30T07:46:08Z",
+          "updatedAt": "2026-11-30T07:46:08Z"
+        }
+      ]
     },
     {
       "number": 85,
@@ -1279,13 +1287,23 @@
       "state": "OPEN",
       "author": "billwuqin",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "billwuqin"
+      ],
       "labels": [],
       "body": "Come from IETF 127 opsawg session discussion",
       "createdAt": "2026-11-23T09:22:52Z",
-      "updatedAt": "2026-11-23T09:22:52Z",
+      "updatedAt": "2026-11-30T07:35:55Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "billwuqin",
+          "authorAssociation": "COLLABORATOR",
+          "body": "The End to end work flow should comprise workflow for new YANG model development and workflow for YANG model update and maintenance.",
+          "createdAt": "2026-11-30T07:35:52Z",
+          "updatedAt": "2026-11-30T07:35:52Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -3027,13 +3045,13 @@
       "labels": [],
       "body": "this chunk of text, including some IANA Consideration is a suggestion of how to use existing IANA, WG and IESG process to manage (and approve) updates to YANG modules (and related SID files)\r\n",
       "createdAt": "2026-06-15T19:02:56Z",
-      "updatedAt": "2026-11-28T23:17:36Z",
+      "updatedAt": "2026-11-30T07:13:06Z",
       "baseRepository": "IETF-OPSAWG-WG/veloce",
       "baseRefName": "main",
-      "baseRefOid": "86da8211141b16b2f9e5c0c9990a24d241034bf4",
+      "baseRefOid": "7d6ec9adf80ae8cbba3c2278d2b803467307d439",
       "headRepository": "IETF-OPSAWG-WG/veloce",
       "headRefName": "iana-registry-for-indirection",
-      "headRefOid": "a6c309bda99eacbebf3c6e91a164476b86b91789",
+      "headRefOid": "6c0ead3507f81cf57219c143782e3e94c47dfc3b",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -3447,6 +3465,46 @@
               "body": "```suggestion\n   entrytype:        PROPOSED\n   File Tag:              <same filetag as the entry being updated,\n                            or a new tag for a net-new module>\n```",
               "createdAt": "2026-11-28T23:04:09Z",
               "updatedAt": "2026-11-28T23:06:23Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORMlxH88AAAABbA2BaQ",
+          "commit": {
+            "abbreviatedOid": "7346c4d"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-30T06:31:53Z",
+          "updatedAt": "2026-11-30T06:31:54Z",
+          "comments": [
+            {
+              "originalPosition": 90,
+              "body": "````suggestion\nstructure of a module at the time the RFC was published.\n````",
+              "createdAt": "2026-11-30T06:31:53Z",
+              "updatedAt": "2026-11-30T06:31:54Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORMlxH88AAAABbA_o9w",
+          "commit": {
+            "abbreviatedOid": "b27a65b"
+          },
+          "author": "billwuqin",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-30T06:51:34Z",
+          "updatedAt": "2026-11-30T06:51:34Z",
+          "comments": [
+            {
+              "originalPosition": 55,
+              "body": "Fixed.",
+              "createdAt": "2026-11-30T06:51:34Z",
+              "updatedAt": "2026-11-30T06:51:34Z"
             }
           ]
         }
@@ -5831,13 +5889,13 @@
       "labels": [],
       "body": "close #78 \r\n",
       "createdAt": "2026-10-06T14:39:38Z",
-      "updatedAt": "2026-10-29T12:50:26Z",
+      "updatedAt": "2026-11-30T07:34:04Z",
       "baseRepository": "IETF-OPSAWG-WG/veloce",
       "baseRefName": "main",
       "baseRefOid": "b9571663676dcf0282fee6956bb5138a981a675e",
       "headRepository": "IETF-OPSAWG-WG/veloce",
       "headRefName": "revising-legacy-yang-modules",
-      "headRefOid": "647745f82c6d6e4787389b330eb5b12a5085a1d6",
+      "headRefOid": "c21a7f638a130c489f4c449c7d622f8c63f20b89",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
